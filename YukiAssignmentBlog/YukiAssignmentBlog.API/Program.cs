@@ -5,6 +5,7 @@ using YukiAssignmentBlog.Application.Interfaces;
 using YukiAssignmentBlog.Application.Queries;
 using YukiAssignmentBlog.Domain.Ports;
 using YukiAssignmentBlog.Infrastructure.Persistence;
+using YukiAssignmentBlog.Infrastructure.Persistence.Seeding;
 using YukiAssignmentBlog.Infrastructure.Repositories;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -31,11 +32,12 @@ builder.Services.AddOpenApi();
 
 var app = builder.Build();
 
-// Apply pending migrations on startup
+// Apply pending migrations and seed data on startup
 using (var scope = app.Services.CreateScope())
 {
     var db = scope.ServiceProvider.GetRequiredService<BlogDbContext>();
     db.Database.Migrate();
+    DatabaseSeeder.Seed(db);
 }
 
 app.MapOpenApi();
