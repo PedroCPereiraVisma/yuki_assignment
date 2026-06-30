@@ -1,3 +1,6 @@
 <Solution>
   <Project Path="YukiAssignmentBlog.API/YukiAssignmentBlog.API.csproj" />
+  <Project Path="YukiAssignmentBlog.Application/YukiAssignmentBlog.Application.csproj" />
+  <Project Path="YukiAssignmentBlog.Domain/YukiAssignmentBlog.Domain.csproj" />
+  <Project Path="YukiAssignmentBlog.Infrastructure/YukiAssignmentBlog.Infrastructure.csproj" />
 </Solution>
