@@ -1,23 +1,48 @@
+using Microsoft.EntityFrameworkCore;
+using YukiAssignmentBlog.Application.Commands;
+using YukiAssignmentBlog.Application.DTOs;
+using YukiAssignmentBlog.Application.Interfaces;
+using YukiAssignmentBlog.Application.Queries;
+using YukiAssignmentBlog.Domain.Ports;
+using YukiAssignmentBlog.Infrastructure.Persistence;
+using YukiAssignmentBlog.Infrastructure.Repositories;
+
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
+// Database
+builder.Services.AddDbContext<BlogDbContext>(options =>
+    options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
-builder.Services.AddControllers();
+// Repositories
+builder.Services.AddScoped<IPostRepository, PostRepository>();
+builder.Services.AddScoped<IAuthorRepository, AuthorRepository>();
+
+// Command & Query Handlers
+builder.Services.AddScoped<ICommandHandler<CreatePostCommand, PostResponse>, CreatePostCommandHandler>();
+builder.Services.AddScoped<IQueryHandler<GetPostByIdQuery, PostResponse?>, GetPostByIdQueryHandler>();
+builder.Services.AddScoped<IQueryHandler<GetAllAuthorsQuery, IReadOnlyList<AuthorResponse>>, GetAllAuthorsQueryHandler>();
+
+// Controllers with XML support
+builder.Services.AddControllers()
+    .AddXmlSerializerFormatters();
+
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
-if (app.Environment.IsDevelopment())
+// Apply pending migrations on startup
+using (var scope = app.Services.CreateScope())
 {
-    app.MapOpenApi();
+    var db = scope.ServiceProvider.GetRequiredService<BlogDbContext>();
+    db.Database.Migrate();
 }
 
+app.MapOpenApi();
+app.UseSwaggerUI(options => options.SwaggerEndpoint("/openapi/v1.json", "YukiAssignmentBlog API"));
+
 app.UseHttpsRedirection();
-
 app.UseAuthorization();
-
 app.MapControllers();
 
 app.Run();
