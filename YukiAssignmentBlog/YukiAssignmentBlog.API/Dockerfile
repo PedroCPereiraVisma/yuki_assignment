@@ -13,6 +13,9 @@ FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 ARG BUILD_CONFIGURATION=Release
 WORKDIR /src
 COPY ["YukiAssignmentBlog.API/YukiAssignmentBlog.API.csproj", "YukiAssignmentBlog.API/"]
+COPY ["YukiAssignmentBlog.Application/YukiAssignmentBlog.Application.csproj", "YukiAssignmentBlog.Application/"]
+COPY ["YukiAssignmentBlog.Domain/YukiAssignmentBlog.Domain.csproj", "YukiAssignmentBlog.Domain/"]
+COPY ["YukiAssignmentBlog.Infrastructure/YukiAssignmentBlog.Infrastructure.csproj", "YukiAssignmentBlog.Infrastructure/"]
 RUN dotnet restore "./YukiAssignmentBlog.API/YukiAssignmentBlog.API.csproj"
 COPY . .
 WORKDIR "/src/YukiAssignmentBlog.API"
@@ -23,7 +26,7 @@ FROM build AS publish
 ARG BUILD_CONFIGURATION=Release
 RUN dotnet publish "./YukiAssignmentBlog.API.csproj" -c $BUILD_CONFIGURATION -o /app/publish /p:UseAppHost=false
 
-# This stage is used in production or when running from VS in regular mode (Default when not using the Debug configuration)
+# This stage is used in production or when running from VS in regular mode
 FROM base AS final
 WORKDIR /app
 COPY --from=publish /app/publish .
