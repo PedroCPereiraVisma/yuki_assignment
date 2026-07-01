@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc;
 using YukiAssignmentBlog.Application.DTOs;
 using YukiAssignmentBlog.Application.Interfaces;
 using YukiAssignmentBlog.Application.Queries;
@@ -16,7 +16,12 @@ namespace YukiAssignmentBlog.API.Controllers
             _getAllAuthorsHandler = getAllAuthorsHandler;
         }
 
+        /// <summary>
+        /// Retrieves all blog authors.
+        /// </summary>
+        /// <response code="200">List of authors retrieved successfully.</response>
         [HttpGet]
+        [ProducesResponseType(typeof(IReadOnlyList<AuthorResponse>), StatusCodes.Status200OK)]
         public async Task<IActionResult> GetAll()
         {
             var result = await _getAllAuthorsHandler.HandleAsync(new GetAllAuthorsQuery());
