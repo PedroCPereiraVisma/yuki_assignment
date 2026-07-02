@@ -21,8 +21,8 @@ namespace YukiAssignmentBlog.Tests.Unit
             // Arrange
             var authors = new List<Author>
             {
-                new() { Id = 1, Name = "Alice", Surname = "Johnson" },
-                new() { Id = 2, Name = "Bob",   Surname = "Smith" }
+                new() { Id = 1, Name = "Oliver", Surname = "Winschester" },
+                new() { Id = 2, Name = "Eugene",   Surname = "Stoner" }
             };
 
             _authorRepoMock.Setup(r => r.GetAllAsync()).ReturnsAsync(authors);
@@ -34,12 +34,12 @@ namespace YukiAssignmentBlog.Tests.Unit
             Assert.Equal(2, result.Count);
 
             Assert.Equal(1, result[0].Id);
-            Assert.Equal("Alice", result[0].Name);
-            Assert.Equal("Johnson", result[0].Surname);
+            Assert.Equal("Oliver", result[0].Name);
+            Assert.Equal("Winschester", result[0].Surname);
 
             Assert.Equal(2, result[1].Id);
-            Assert.Equal("Bob", result[1].Name);
-            Assert.Equal("Smith", result[1].Surname);
+            Assert.Equal("Eugene", result[1].Name);
+            Assert.Equal("Stoner", result[1].Surname);
         }
 
         [Fact]

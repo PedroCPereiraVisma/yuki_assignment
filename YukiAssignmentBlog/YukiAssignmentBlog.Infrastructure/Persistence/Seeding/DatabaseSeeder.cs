@@ -11,9 +11,9 @@ namespace YukiAssignmentBlog.Infrastructure.Persistence.Seeding
 
             var authors = new List<Author>
             {
-                new() { Name = "Alice", Surname = "Johnson" },
-                new() { Name = "Bob", Surname = "Smith" },
-                new() { Name = "Charlie", Surname = "Brown" }
+                new() { Name = "Samuel", Surname = "Colt" },
+                new() { Name = "Annie", Surname = "Oakley" },
+                new() { Name = "Eugene", Surname = "Stoner" }
             };
 
             context.Authors.AddRange(authors);

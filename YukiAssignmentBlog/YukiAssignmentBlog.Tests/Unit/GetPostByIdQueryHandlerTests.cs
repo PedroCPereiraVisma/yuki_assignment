@@ -64,7 +64,7 @@ namespace YukiAssignmentBlog.Tests.Unit
                 Title = "Title",
                 Description = "Description",
                 Content = "Content",
-                Author = new Author { Id = 7, Name = "John", Surname = "Doe" }
+                Author = new Author { Id = 7, Name = "Annie", Surname = "Oakley" }
             };
             _postRepoMock.Setup(r => r.GetByIdAsync(1, true)).ReturnsAsync(post);
 
@@ -75,8 +75,8 @@ namespace YukiAssignmentBlog.Tests.Unit
             Assert.NotNull(result);
             Assert.NotNull(result.Author);
             Assert.Equal(7, result.Author.Id);
-            Assert.Equal("John", result.Author.Name);
-            Assert.Equal("Doe", result.Author.Surname);
+            Assert.Equal("Annie", result.Author.Name);
+            Assert.Equal("Oakley", result.Author.Surname);
         }
 
         [Fact]

@@ -24,8 +24,8 @@ namespace YukiAssignmentBlog.Tests.Unit
             // Arrange
             var authors = new List<AuthorResponse>
             {
-                new(1, "Alice", "Johnson"),
-                new(2, "Bob", "Smith")
+                new(1, "Annie", "Oakley"),
+                new(2, "Samuel", "Colt")
             };
 
             _getAllHandler
