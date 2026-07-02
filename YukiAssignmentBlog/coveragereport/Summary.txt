@@ -1,0 +1,47 @@
+Summary
+  Generated on: 7/2/2026 - 5:58:30 PM
+  Coverage date: 7/2/2026 - 5:58:17 PM
+  Parser: Cobertura
+  Assemblies: 4
+  Classes: 19
+  Files: 19
+  Line coverage: 100%
+  Covered lines: 217
+  Uncovered lines: 0
+  Coverable lines: 217
+  Total lines: 499
+  Branch coverage: 100% (14 of 14)
+  Covered branches: 14
+  Total branches: 14
+  Method coverage: 100% (51 of 51)
+  Full method coverage: 100% (51 of 51)
+  Covered methods: 51
+  Fully covered methods: 51
+  Total methods: 51
+
+YukiAssignmentBlog.API                                                                100%
+  Program                                                                             100%
+  YukiAssignmentBlog.API.Controllers.AuthorController                                 100%
+  YukiAssignmentBlog.API.Controllers.PostController                                   100%
+
+YukiAssignmentBlog.Application                                                        100%
+  YukiAssignmentBlog.Application.Commands.CreatePostCommand                           100%
+  YukiAssignmentBlog.Application.Commands.CreatePostCommandHandler                    100%
+  YukiAssignmentBlog.Application.DTOs.AuthorResponse                                  100%
+  YukiAssignmentBlog.Application.DTOs.CreatePostRequest                               100%
+  YukiAssignmentBlog.Application.DTOs.PostResponse                                    100%
+  YukiAssignmentBlog.Application.Queries.GetAllAuthorsQueryHandler                    100%
+  YukiAssignmentBlog.Application.Queries.GetPostByIdQuery                             100%
+  YukiAssignmentBlog.Application.Queries.GetPostByIdQueryHandler                      100%
+
+YukiAssignmentBlog.Domain                                                             100%
+  YukiAssignmentBlog.Domain.Entities.Author                                           100%
+  YukiAssignmentBlog.Domain.Entities.Post                                             100%
+
+YukiAssignmentBlog.Infrastructure                                                     100%
+  YukiAssignmentBlog.Infrastructure.Persistence.BlogDbContext                         100%
+  YukiAssignmentBlog.Infrastructure.Persistence.Configurations.AuthorConfiguration    100%
+  YukiAssignmentBlog.Infrastructure.Persistence.Configurations.PostConfiguration      100%
+  YukiAssignmentBlog.Infrastructure.Persistence.Seeding.DatabaseSeeder                100%
+  YukiAssignmentBlog.Infrastructure.Repositories.AuthorRepository                     100%
+  YukiAssignmentBlog.Infrastructure.Repositories.PostRepository                       100%
