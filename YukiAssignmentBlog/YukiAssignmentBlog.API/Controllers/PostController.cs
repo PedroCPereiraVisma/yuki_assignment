@@ -6,6 +6,9 @@ using YukiAssignmentBlog.Application.Queries;
 
 namespace YukiAssignmentBlog.API.Controllers
 {
+    /// <summary>
+    /// Handles blog post creation and retrieval.
+    /// </summary>
     [ApiController]
     [Route("[controller]")]
     public class PostController : ControllerBase
@@ -13,6 +16,11 @@ namespace YukiAssignmentBlog.API.Controllers
         private readonly ICommandHandler<CreatePostCommand, PostResponse> _createPostHandler;
         private readonly IQueryHandler<GetPostByIdQuery, PostResponse?> _getPostByIdHandler;
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="PostController"/> class.
+        /// </summary>
+        /// <param name="createPostHandler">Handler that creates a new post.</param>
+        /// <param name="getPostByIdHandler">Handler that retrieves a post by its ID.</param>
         public PostController(
             ICommandHandler<CreatePostCommand, PostResponse> createPostHandler,
             IQueryHandler<GetPostByIdQuery, PostResponse?> getPostByIdHandler)

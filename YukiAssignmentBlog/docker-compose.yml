@@ -13,7 +13,8 @@ services:
       retries: 5
       start_period: 20s
 
-  api:
+  yukiassignmentblog.api:
+    image: ${DOCKER_REGISTRY-}yukiassignmentblogapi
     build:
       context: .
       dockerfile: YukiAssignmentBlog.API/Dockerfile

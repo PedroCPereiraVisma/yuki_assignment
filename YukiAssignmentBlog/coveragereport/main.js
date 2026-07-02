@@ -291,8 +291,8 @@ var assemblies = [
     "name": "YukiAssignmentBlog.API",
     "classes": [
       { "name": "Program", "rp": "YukiAssignmentBlog.API_Program.html", "cl": 24, "ucl": 0, "cal": 24, "tl": 50, "cb": 0, "tb": 0, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
-      { "name": "YukiAssignmentBlog.API.Controllers.AuthorController", "rp": "YukiAssignmentBlog.API_AuthorController.html", "cl": 8, "ucl": 0, "cal": 8, "tl": 31, "cb": 0, "tb": 0, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
-      { "name": "YukiAssignmentBlog.API.Controllers.PostController", "rp": "YukiAssignmentBlog.API_PostController.html", "cl": 23, "ucl": 0, "cal": 23, "tl": 69, "cb": 2, "tb": 2, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
+      { "name": "YukiAssignmentBlog.API.Controllers.AuthorController", "rp": "YukiAssignmentBlog.API_AuthorController.html", "cl": 8, "ucl": 0, "cal": 8, "tl": 38, "cb": 0, "tb": 0, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
+      { "name": "YukiAssignmentBlog.API.Controllers.PostController", "rp": "YukiAssignmentBlog.API_PostController.html", "cl": 23, "ucl": 0, "cal": 23, "tl": 77, "cb": 2, "tb": 2, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
     ]},
   {
     "name": "YukiAssignmentBlog.Application",

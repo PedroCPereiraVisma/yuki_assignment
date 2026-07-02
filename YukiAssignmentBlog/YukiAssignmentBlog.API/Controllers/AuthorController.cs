@@ -5,12 +5,19 @@ using YukiAssignmentBlog.Application.Queries;
 
 namespace YukiAssignmentBlog.API.Controllers
 {
+    /// <summary>
+    /// Provides read access to blog authors.
+    /// </summary>
     [ApiController]
     [Route("[controller]")]
     public class AuthorController : ControllerBase
     {
         private readonly IQueryHandler<GetAllAuthorsQuery, IReadOnlyList<AuthorResponse>> _getAllAuthorsHandler;
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="AuthorController"/> class.
+        /// </summary>
+        /// <param name="getAllAuthorsHandler">Handler that retrieves all authors.</param>
         public AuthorController(IQueryHandler<GetAllAuthorsQuery, IReadOnlyList<AuthorResponse>> getAllAuthorsHandler)
         {
             _getAllAuthorsHandler = getAllAuthorsHandler;

@@ -1,6 +1,6 @@
 Summary
-  Generated on: 7/2/2026 - 12:42:11 PM
-  Coverage date: 7/2/2026 - 12:42:07 PM
+  Generated on: 7/2/2026 - 5:58:30 PM
+  Coverage date: 7/2/2026 - 5:58:17 PM
   Parser: Cobertura
   Assemblies: 4
   Classes: 19
@@ -9,7 +9,7 @@ Summary
   Covered lines: 217
   Uncovered lines: 0
   Coverable lines: 217
-  Total lines: 484
+  Total lines: 499
   Branch coverage: 100% (14 of 14)
   Covered branches: 14
   Total branches: 14

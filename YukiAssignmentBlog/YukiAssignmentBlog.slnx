@@ -1,4 +1,7 @@
 <Solution>
+  <Project Path="docker-compose.dcproj">
+    <Build />
+  </Project>
   <Project Path="YukiAssignmentBlog.API/YukiAssignmentBlog.API.csproj" />
   <Project Path="YukiAssignmentBlog.Application/YukiAssignmentBlog.Application.csproj" />
   <Project Path="YukiAssignmentBlog.Domain/YukiAssignmentBlog.Domain.csproj" />
