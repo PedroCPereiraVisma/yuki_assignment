@@ -36,14 +36,14 @@ namespace YukiAssignmentBlog.Tests.Unit
             // Act
             var result = await _controller.Create(request);
 
-            // Assert — correct HTTP result shape
+            // Assert - correct HTTP result shape
             var created = Assert.IsType<CreatedAtActionResult>(result);
             Assert.Equal(StatusCodes.Status201Created, created.StatusCode);
             Assert.Equal(nameof(PostController.GetById), created.ActionName);
             Assert.Equal(42, created.RouteValues!["id"]);
             Assert.Same(response, created.Value);
 
-            // Assert — the request was mapped into the command correctly
+            // Assert - the request was mapped into the command correctly
             Assert.NotNull(captured);
             Assert.Equal(request.AuthorId, captured.AuthorId);
             Assert.Equal(request.Title, captured.Title);

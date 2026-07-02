@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RunSettings>
+  <DataCollectionRunSettings>
+    <DataCollectors>
+      <DataCollector friendlyName="XPlat Code Coverage">
+        <Configuration>
+          <Format>cobertura</Format>
+
+          <!-- EF Core generates these; they are not our code. -->
+          <ExcludeByFile>**/Migrations/*.cs</ExcludeByFile>
+
+          <!-- Exclude the test assembly and the EF migrations namespace. -->
+          <Exclude>[*.Tests]*,[*]*.Migrations.*</Exclude>
+
+          <!--
+            Exclude generated code:
+              - GeneratedCodeAttribute   -> source generators (e.g. OpenAPI/Swagger)
+            Testing these would be testing the compiler, not our code.
+          -->
+          <ExcludeByAttribute>GeneratedCodeAttribute</ExcludeByAttribute>
+        </Configuration>
+      </DataCollector>
+    </DataCollectors>
+  </DataCollectionRunSettings>
+</RunSettings>

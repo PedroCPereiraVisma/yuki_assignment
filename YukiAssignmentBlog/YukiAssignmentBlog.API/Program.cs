@@ -29,12 +29,6 @@ builder.Services.AddControllers()
 
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
-builder.Services.ConfigureSwaggerGen(options =>
-{
-    var xmlFile = Path.Combine(AppContext.BaseDirectory, "YukiAssignmentBlog.API.xml");
-    if (File.Exists(xmlFile))
-        options.IncludeXmlComments(xmlFile);
-});
 
 var app = builder.Build();
 
